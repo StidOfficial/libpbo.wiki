@@ -52,6 +52,7 @@ NULL entry means that is the end of header entries
 
 ### Data
 It's contiguous data of entries
+
 | Date entry | Description       |
 | ---------- | ----------------- |
 | Data 1     | Data of entry 1   |

@@ -1,15 +1,14 @@
-# Main format
-## Data type
+# Data type
 | Type                | Description                 |
 | ------------------- | --------------------------- |
 | std::string / char* | [ASCII](https://fr.wikipedia.org/wiki/American_Standard_Code_for_Information_Interchange) characters terminate by `\0` |
 | unsigned long int   | Unsigned integer of 4 bytes |
 
-## Format
+# Format
 | Header entry     | Header NULL entry | Data             |
 | ---------------- | ----------------- | ---------------- |
 | More information | More information  | More information |
-### Header entry
+## Header entry
 | Data name        | Type                | Description                  |
 | ---------------- | ------------------- | ---------------------------- |
 | filepath         | std::string / char* | Is the relative path of file |
@@ -19,14 +18,14 @@
 | timestamp        | unsigned long int   | [UNIX Timestamp](https://en.wikipedia.org/wiki/Unix_time) of last write date of file |
 | dataSize         | unsigned long int   | The size of data block after header entries |
 
-#### Packing method
+### Packing method
 | Method     | Description                    |
 | ---------- | ------------------------------ |
 | 0x00000000 | Uncompressed data file         |
 | 0x43707273 | Packed or compressed data file |
 | 0x56657273 | Product entry                  |
 
-#### Product entry
+### Product entry
 After `dataSize`.
 
 | Data name      | Type                | Description                                |
@@ -38,7 +37,7 @@ After `dataSize`.
 
 it's terminalted by NULL std::string / char* (`\0`).
 
-#### NULL entry
+### NULL entry
 NULL entry means that is the end of header entries
 
 | Data name        | Value      |
@@ -50,7 +49,7 @@ NULL entry means that is the end of header entries
 | timestamp        | 0x0        |
 | dataSize         | 0x0        |
 
-### Data
+## Data
 It's contiguous data of entries
 
 | Data entry | Description       |

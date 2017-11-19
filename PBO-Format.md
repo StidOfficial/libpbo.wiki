@@ -18,7 +18,7 @@
 | timestamp        | unsigned long int   | [UNIX Timestamp](https://en.wikipedia.org/wiki/Unix_time) of last write date of file |
 | dataSize         | unsigned long int   | The size of data block after header entries     |
 
-After `dataSize`, additionnal product entry header with `packingMethod` (0x56657273).
+After `dataSize`, if `packingMethod` is equal to 0x56657273. That is the data block of [product entry](#product-entry).
 
 ### Product entry
 

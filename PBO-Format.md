@@ -27,7 +27,7 @@
 | 0x56657273 | Product entry                  |
 
 #### Product entry
-After dataSize data.
+After `dataSize`.
 
 | Data name      | Type                | Description                                |
 | -------------- | ------------------- | ------------------------------------------ |

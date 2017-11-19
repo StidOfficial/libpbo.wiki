@@ -9,24 +9,18 @@
 | --------------------------------- | -------------------------------- | ------------------------- |
 | [More information](#header-entry) | [More information](#null-entry)  | [More information](#data) |
 ## Header entry
-| Data name        | Type                | Description                  |
-| ---------------- | ------------------- | ---------------------------- |
-| filepath         | std::string / char* | Is the relative path of file |
-| packingMethod    | unsigned long int   | Packing method identifier    |
-| originalSize     | unsigned long int   | Original size of packed file |
-| reserved         | unsigned long int   | Undocumented                 |
+| Data name        | Type                | Description                                     |
+| ---------------- | ------------------- | ----------------------------------------------- |
+| filepath         | std::string / char* | Is the relative path of file                    |
+| packingMethod    | unsigned long int   | [Packing method](#packing-method) identifier    |
+| originalSize     | unsigned long int   | Original size of packed file                    |
+| reserved         | unsigned long int   | Undocumented                                    |
 | timestamp        | unsigned long int   | [UNIX Timestamp](https://en.wikipedia.org/wiki/Unix_time) of last write date of file |
-| dataSize         | unsigned long int   | The size of data block after header entries |
+| dataSize         | unsigned long int   | The size of data block after header entries     |
 
-### Packing method
-| Method     | Description                    |
-| ---------- | ------------------------------ |
-| 0x00000000 | Uncompressed data file         |
-| 0x43707273 | Packed or compressed data file |
-| 0x56657273 | Product entry                  |
+After `dataSize`, additionnal product entry header with `packingMethod` (0x56657273).
 
 ### Product entry
-After `dataSize`.
 
 | Data name      | Type                | Description                                |
 | -------------- | ------------------- | ------------------------------------------ |
@@ -36,6 +30,13 @@ After `dataSize`.
 | ...            | std::string / char* | Additionnal informations                   |
 
 it's terminalted by NULL std::string / char* (`\0`).
+
+### Packing method
+| Method     | Description                    |
+| ---------- | ------------------------------ |
+| 0x00000000 | Uncompressed data file         |
+| 0x43707273 | Packed or compressed data file |
+| 0x56657273 | Product entry                  |
 
 ### NULL entry
 NULL entry means that is the end of header entries

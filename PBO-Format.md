@@ -9,7 +9,7 @@
 | Header entry     | NULL entry       | Data             |
 | ---------------- | ---------------- | ---------------- |
 | More information | More information | More information |
-### Header Entry
+### Header entry
 | Data name        | Type                | Description                  |
 | ---------------- | ------------------- | ---------------------------- |
 | filepath         | std::string / char* | Is the relative path of file |
@@ -26,7 +26,10 @@
 | 0x43707273 | Packed or compressed data file |
 | 0x56657273 | Product entry                  |
 
-### NULL entry
+#### Product entry
+After dataSize data, it's added multiple `std::string / char*` and it's terminalted by `\0`
+
+#### NULL entry
 NULL entry means that is the end of header entries
 
 | Data name        | Value      |

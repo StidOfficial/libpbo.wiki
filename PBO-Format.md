@@ -27,7 +27,16 @@
 | 0x56657273 | Product entry                  |
 
 #### Product entry
-After dataSize data, it's added multiple `std::string / char*` and it's terminalted by `\0`
+After dataSize data.
+
+| Data name      | Type                | Description                                |
+| -------------- | ------------------- | ------------------------------------------ |
+| entryName      | std::string / char* | By default is `prefix`                     |
+| productName    | std::string / char* | By default is addon path or pbo file name  |
+| productVersion | std::string / char* | By default is `product` followed by addition informations ex: `Arma 3`, `version`, `119456` |
+| ...            | std::string / char* | Additionnal informations                   |
+
+it's terminalted by NULL std::string / char* (`\0`).
 
 #### NULL entry
 NULL entry means that is the end of header entries

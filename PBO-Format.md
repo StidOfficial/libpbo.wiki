@@ -5,9 +5,9 @@
 | unsigned long int   | Unsigned integer of 4 bytes |
 
 # Format
-| Header entry     | Header NULL entry | Data             |
-| ---------------- | ----------------- | ---------------- |
-| More information | More information  | More information |
+| Header entry                      | Header NULL entry                | Data                      |
+| --------------------------------- | -------------------------------- | ------------------------- |
+| [More information](#header-entry) | [More information](#null-entry)  | [More information](#data) |
 ## Header entry
 | Data name        | Type                | Description                  |
 | ---------------- | ------------------- | ---------------------------- |

@@ -51,5 +51,11 @@ NULL entry means that is the end of header entries
 | dataSize         | 0x0        |
 
 ### Data
+It's contiguous data of entries
+| Date entry | Description       |
+| ---------- | ----------------- |
+| Data 1     | Data of entry 1   |
+| Data 2     | Data of entry 2   |
+| ...        | Data of entry ... |
 
 _Source : https://community.bistudio.com/wiki/PBO_File_Format_

@@ -6,7 +6,7 @@
 | unsigned long int   | Unsigned integer of 4 bytes |
 
 ## Format
-| Header entry     | NULL header entry | Data             |
+| Header entry     | Header NULL entry | Data             |
 | ---------------- | ----------------- | ---------------- |
 | More information | More information  | More information |
 ### Header entry

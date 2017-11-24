@@ -1,14 +1,15 @@
 # Data type
-| Type                | Description                 |
-| ------------------- | --------------------------- |
-| std::string / char* | [ASCII](https://fr.wikipedia.org/wiki/American_Standard_Code_for_Information_Interchange) characters terminate by `\0` |
-| unsigned long int   | Unsigned integer of 4 bytes |
+| Type                | Description                                                               |
+| ------------------- | ------------------------------------------------------------------------- |
+| std::string / char* | [ASCII](https://en.wikipedia.org/wiki/ASCII) characters terminate by `\0` |
+| unsigned long int   | Unsigned integer of 4 bytes                                               |
 
 # Format
 | Header entry                      | Header NULL entry                | Data                      |
 | --------------------------------- | -------------------------------- | ------------------------- |
 | [More information](#header-entry) | [More information](#null-entry)  | [More information](#data) |
 ## Header entry
+Header entry use minimal size equal to 21 bytes.
 | Data name        | Type                | Description                                     |
 | ---------------- | ------------------- | ----------------------------------------------- |
 | filepath         | std::string / char* | Is the relative path of file                    |
@@ -58,5 +59,10 @@ It's contiguous data of entries
 | Data 1     | Data of entry 1   |
 | Data 2     | Data of entry 2   |
 | ...        | Data of entry ... |
+
+## Singature
+The signature is a [SHA-1](https://en.wikipedia.org/wiki/SHA-1) hashing of all content pbo file.
+He use the standard header entry size (21 bytes). In this content entry, the first byte is reserved for `\0` and the rest is used for the signature ([20 bytes](https://github.com/openssl/openssl/blob/6f0ac0e2f27d9240516edb9a23b7863e7ad02898/include/openssl/sha.h#L32)).
+
 
 _Source : https://community.bistudio.com/wiki/PBO_File_Format_

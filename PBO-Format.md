@@ -60,8 +60,9 @@ It's contiguous data of entries
 | Data 2     | Data of entry 2   |
 | ...        | Data of entry ... |
 
-## Singature
+## Signature
 The signature is a [SHA-1](https://en.wikipedia.org/wiki/SHA-1) hashing of all content pbo file.
+
 He use the standard header entry size (21 bytes). In this content entry, the first byte is reserved for `\0` and the rest is used for the signature ([20 bytes](https://github.com/openssl/openssl/blob/6f0ac0e2f27d9240516edb9a23b7863e7ad02898/include/openssl/sha.h#L32)).
 
 

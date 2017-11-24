@@ -31,7 +31,7 @@ After `dataSize`, if `packingMethod` is equal to 0x56657273. That is the data bl
 | productVersion | std::string / char* | By default is `product` followed by addition informations ex: `Arma 3`, `version`, `119456` |
 | ...            | std::string / char* | Additionnal informations                   |
 
-it's terminalted by NULL std::string / char* (`\0`).
+it's terminated by NULL std::string / char* (`\0`).
 
 ### Packing method
 | Method     | Description                    |

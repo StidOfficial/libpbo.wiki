@@ -10,6 +10,7 @@
 | [More information](#header-entry) | [More information](#null-entry)  | [More information](#data) |
 ## Header entry
 Header entry use minimal size equal to 21 bytes.
+
 | Data name        | Type                | Description                                     |
 | ---------------- | ------------------- | ----------------------------------------------- |
 | filepath         | std::string / char* | Is the relative path of file                    |

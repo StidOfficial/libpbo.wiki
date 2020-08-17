@@ -22,23 +22,31 @@ Header entry use minimal size equal to 21 bytes.
 
 After `dataSize`, if `packingMethod` is equal to 0x56657273. That is the data block of [product entry](#product-entry).
 
-### Product entry
+### Properties
 
-| Data name      | Type                | Description                                |
-| -------------- | ------------------- | ------------------------------------------ |
-| entryName      | std::string / char* | By default is `prefix`                     |
-| productName    | std::string / char* | By default is addon path or pbo file name  |
-| productVersion | std::string / char* | By default is `product` followed by addition informations ex: `Arma 3`, `version`, `119456` |
-| ...            | std::string / char* | Additionnal informations                   |
+| Data name | Type                | Description                                |
+| --------- | ------------------- | ------------------------------------------ |
+| key       | std::string / char* | By default is `prefix`                     |
+| value     | std::string / char* | By default is addon path or pbo file name  |
 
-it's terminated by NULL std::string / char* (`\0`).
+It's terminated by NULL terminated string (`\0`) on `key`.
+
+#### General key / value usage
+
+| Key     | Description                       |
+| ------- | --------------------------------- |
+| prefix  | Ex : a3\data_f_argo               |
+| product | Ex : Arma 3                       |
+| version | Ex: `Arma 3`, `version`, `119456` |
 
 ### Packing method
-| Method     | Description                    |
-| ---------- | ------------------------------ |
-| 0x00000000 | Uncompressed data file         |
-| 0x43707273 | Packed or compressed data file |
-| 0x56657273 | Product entry                  |
+| Method     | Description                      |
+| ---------- | -------------------------------- |
+| 0x00000000 | Uncompressed                     |
+| 0x43707273 | Compressed (LZW)                 |
+| 0x56657273 | Version (Properties)             |
+| 0x456e6372 | Encrypted                        |
+| 0xffffffff | Null                             |
 
 ### NULL entry
 NULL entry means that is the end of header entries
